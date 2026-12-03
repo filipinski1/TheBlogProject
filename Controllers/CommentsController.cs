@@ -1,10 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using TheBlogProject.Data;
 using TheBlogProject.Models;
 
@@ -21,37 +22,31 @@ namespace TheBlogProject.Controllers
 
         // GET: Comments
 
+        [Authorize(Roles = "Administrator,Moderator")]
         public async Task<IActionResult> OriginalIndex()
               {
             var originalComments = await _context.Comments.ToListAsync();
             return View("Index", originalComments);
              }
 
+        [Authorize(Roles = "Administrator,Moderator")]
         public async Task<IActionResult> ModeratedIndex()
         {
             var moderatedComments = await _context.Comments.Where(c => c.Moderated != null).ToListAsync();
             return View("Index", moderatedComments);
         }
 
-
-
-
-
-
         //public async Task<IActionResult> DeletedIndex()
         //{
         //Use my soft delete bool 
         //}
 
-
+        [Authorize(Roles = "Administrator,Moderator")]
         public async Task<IActionResult> Index()
         {
             var allComments = await _context.Comments.ToListAsync();
             return View(allComments);
         }
-
-       
-
         // GET: Comments/Create
         //public IActionResult Create()
         //{
@@ -66,6 +61,7 @@ namespace TheBlogProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize]
         public async Task<IActionResult> Create([Bind("Id,PostId,BlogUserId,ModeratorId,Body,Created,Updated,Moderated,Deleted,ModeratedBody,ModerationType")] Comment comment)
         {
             if (ModelState.IsValid)
@@ -79,6 +75,7 @@ namespace TheBlogProject.Controllers
         }
 
         // GET: Comments/Edit/5
+        [Authorize(Roles = "Administrator,Moderator")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -102,6 +99,7 @@ namespace TheBlogProject.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrator,Moderator")]
         public async Task<IActionResult> Edit(int id, [Bind("Id,PostId,BlogUserId,ModeratorId,Body,Created,Updated,Moderated,Deleted,ModeratedBody,ModerationType")] Comment comment)
         {
             if (id != comment.Id)
@@ -136,6 +134,7 @@ namespace TheBlogProject.Controllers
         }
 
         // GET: Comments/Delete/5
+        [Authorize(Roles = "Administrator,Moderator")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -159,6 +158,7 @@ namespace TheBlogProject.Controllers
         // POST: Comments/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Administrator,Moderator")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var comment = await _context.Comments.FindAsync(id);
