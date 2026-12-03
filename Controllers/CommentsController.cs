@@ -47,6 +47,9 @@ namespace TheBlogProject.Controllers
             var allComments = await _context.Comments.ToListAsync();
             return View(allComments);
         }
+
+       
+
         // GET: Comments/Create
         //public IActionResult Create()
         //{
