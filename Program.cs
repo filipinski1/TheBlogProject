@@ -15,8 +15,13 @@ namespace TheBlogProject
     {
         public static async Task Main(string[] args)
         {
+
+            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
             // CreateHostBuilder(args).Build().Run();
             var host = CreateHostBuilder(args).Build();
+         
+           
 
             //pull out my registered DataService
             var dataService = host.Services
