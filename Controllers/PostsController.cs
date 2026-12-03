@@ -30,27 +30,38 @@ namespace TheBlogProject.Controllers
             _imageService = imageService;
             _userManager = userManager;
         }
-
+        
 
 
         // GET: Posts 
-       
+        [Authorize(Roles = "Administrator")]
         public async Task<IActionResult> Index()
         {
             var applicationDbContext = _context.Posts.Include(p => p.Blog).Include(p => p.BlogUser);
             return View(await applicationDbContext.ToListAsync());
         }
 
-        
+
         public async Task<IActionResult> BlogPostIndex(int? id)
         {
-            if(id is null)
+            if (id is null)
             {
                 return NotFound();
-
             }
-            var posts = _context.Posts.Where(p => p.BlogId == id).ToList();
-            return View("Index", posts);
+
+            var blog = await _context.Blogs.FindAsync(id);
+            if (blog == null)
+            {
+                return NotFound();
+            }
+
+            var posts = await _context.Posts
+                .Where(p => p.BlogId == id && p.ReadyStatus == ReadyStatus.ProductionReady)
+                .OrderByDescending(p => p.Created)
+                .ToListAsync();
+
+            ViewData["BlogName"] = blog.Name;
+            return View(posts);
         }
         // GET: Posts/Details/5
         public async Task<IActionResult> Details(string slug)
