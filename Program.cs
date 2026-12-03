@@ -20,7 +20,7 @@ namespace TheBlogProject
 
             // CreateHostBuilder(args).Build().Run();
             var host = CreateHostBuilder(args).Build();
-            // CreateHostBuilder(args).Build().Run();
+         
            
 
             //pull out my registered DataService
