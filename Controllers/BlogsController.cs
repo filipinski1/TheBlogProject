@@ -28,6 +28,7 @@ namespace TheBlogProject.Controllers
         }
 
         // GET: Blogs
+        [Authorize(Roles = "Administrator")]
         public async Task<IActionResult> Index()
         {
             var blogs = await _context.Blogs.Include(b => b.BlogUser).ToListAsync();
