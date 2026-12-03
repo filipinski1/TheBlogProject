@@ -7,29 +7,39 @@
 
 
 <article>
-    <div class="container">
+    <div id="commentSection" class="container">
         <div class="row">
-            <div class= "col-lg-8 col-md-10 mx-auto">
-                @Html.Raw(Model.Content)
+            <div class="col-lg-8 col-md-10 mx-auto">
+
+                <h3>Comments (@Model.Comments.Count)</h3>
+
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <form asp-controller="Comments" asp-action="Create" method="post">
+                        <input type="hidden" name="PostId" value="@Model.Id" />
+                        <div class="form-group">
+                            <textarea name="Body" class="form-control" rows="3" placeholder="Write a comment..." required minlength="2" maxlength="500"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-dark btn-sm mt-2">Post Comment</button>
+                    </form>
+                }
+                else
+                {
+                    <p><a asp-area="Identity" asp-page="/Account/Login">Log in</a> to leave a comment.</p>
+                }
+
+                <hr />
+
+                @foreach (var comment in Model.Comments.OrderByDescending(c => c.Created))
+                {
+                    <div class="mb-3">
+                        <strong>@comment.BlogUser?.DisplayName</strong>
+                        <small class="text-muted">@comment.Created.ToString("MMM dd, yyyy h:mm tt")</small>
+                        <p>@(comment.Moderated != null ? comment.ModeratedBody : comment.Body)</p>
+                    </div>
+                }
+
             </div>
-        </div>
-    </div>
-</article>
-
-
-<hr />
-<article>
-    <div class="row">
-        <div class="col text-center font-weight-bold h3">
-            Custom Post Tags
-        </div>
-    </div>
-    <div class="row">
-        <div class="col text-center">
-            @foreach(var tag in Model.Tags)
-            {
-               <a class="btn btn-warning btn-sm  btn-outline-dark" asp-action="TagIndex" asp-route-tag="@tag.Text.ToLower()">#@tag.Text</a> 
-            }
         </div>
     </div>
 </article>
