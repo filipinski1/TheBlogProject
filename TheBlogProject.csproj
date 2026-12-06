@@ -22,5 +22,11 @@
     <PackageReference Include="Npgsql" Version="11.0.0" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
   </ItemGroup>
+	<ItemGroup>
+		<Compile Remove="TheBlogProject.Tests\**" />
+		<Content Remove="TheBlogProject.Tests\**" />
+		<EmbeddedResource Remove="TheBlogProject.Tests\**" />
+		<None Remove="TheBlogProject.Tests\**" />
+	</ItemGroup>
 
 </Project>
